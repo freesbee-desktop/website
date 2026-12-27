@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freesbee — A FreeBSD desktop, made for FreeBSD</title>
+  <meta name="description" content="Freesbee is a desktop for FreeBSD: menus in the top bar, its own apps, and updates you can undo with ZFS boot environments.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/bee.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./">
+      <picture>
+        <source srcset="assets/bee-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/bee.svg" alt="" width="32" height="32">
+      </picture>
+      Freesbee
+    </a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="https://github.com/freesbee-desktop/freesbee/tree/main/docs/user/en">Help</a>
+      <a href="https://github.com/freesbee-desktop/freesbee">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <p class="badge">Early days · 0.45 on the way</p>
+    <h1>
+      <span>A FreeBSD desktop,</span>
+      <span class="second">made for FreeBSD.</span>
+    </h1>
+    <p class="lead">
+      Freesbee is a desktop environment planned from the start for FreeBSD
+      alone. It uses what FreeBSD already does well (ZFS, boot environments,
+      <code>pkg</code>) and puts it a click away.
+    </p>
+    <p class="actions">
+      <a class="button primary" href="#install">Install</a>
+      <a class="button" href="https://github.com/freesbee-desktop/freesbee">Source code</a>
+    </p>
+  </section>
+
+  <figure class="shot wrap">
+    <picture>
+      <source srcset="assets/shots/desktop-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="assets/shots/desktop.webp" width="1440" height="900"
+           alt="The Freesbee desktop: a top bar, the bee and the tagline on the wallpaper, the calculator open and a bottom bar with the open apps.">
+    </picture>
+  </figure>
+
+  <section class="features wrap" aria-labelledby="features-title">
+    <h2 id="features-title">What makes it different</h2>
+    <div class="grid">
+      <article>
+        <h3>Updates you can undo</h3>
+        <p>Before every update, Freesbee keeps a ZFS boot environment.
+        If something breaks, pick the one from before in Settings and restart.</p>
+      </article>
+      <article>
+        <h3>Menus in the top bar</h3>
+        <p>The app you are using shows its menus at the top of the screen, and
+        the bottom bar lists only the apps on the current workspace.</p>
+      </article>
+      <article>
+        <h3>Settings that speak FreeBSD</h3>
+        <p>Wi-Fi, displays, time zone, computer name and updates, with your
+        own password. Underneath are FreeBSD's own tools: <code>sysrc</code>,
+        <code>wpa_cli</code>, <code>bectl</code> and <code>pkg</code>.</p>
+      </article>
+      <article>
+        <h3>Its own apps</h3>
+        <p>Files, Text Editor, Calculator, Settings, Packages and Help, with one
+        look, light or dark. Help works offline.</p>
+      </article>
+      <article>
+        <h3>Small underneath</h3>
+        <p>Qt 6 and QML on labwc, a small Wayland compositor. No services of
+        its own besides one helper for system changes.</p>
+      </article>
+      <article>
+        <h3>In your language</h3>
+        <p>English and Brazilian Portuguese, help pages included, and ready
+        for more.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="gallery wrap" aria-label="Screenshots">
+    <figure>
+      <img src="assets/shots/menus.webp" width="1440" height="900" loading="lazy"
+           alt="The Text Editor with its File menu open in the top bar.">
+      <figcaption>The focused app's menus live in the top bar.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/shots/packages.webp" width="1000" height="680" loading="lazy"
+           alt="Packages, showing featured apps to install.">
+      <figcaption>Packages installs apps from FreeBSD's repository.</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source srcset="assets/shots/quick-settings-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/shots/quick-settings.webp" width="400" height="540" loading="lazy"
+             alt="Quick settings: Wi-Fi, Do Not Disturb, brightness, volume and battery.">
+      </picture>
+      <figcaption>Quick settings, a click from the top bar.</figcaption>
+    </figure>
+  </section>
+
+  <section id="install" class="install wrap" aria-labelledby="install-title">
+    <h2 id="install-title">Install</h2>
+    <p>Freesbee runs on <strong>FreeBSD 15</strong> with an Intel or AMD
+    graphics card. ZFS is recommended, for the boot environments. Until it is
+    in the ports tree, it installs from the ports in its repository:</p>
+<pre><code><span class="c"># as root, after setting up the graphics driver and seatd</span>
+git clone --depth 1 https://github.com/freesbee-desktop/freesbee \
+    /usr/local/src/freesbee
+echo 'OVERLAYS=/usr/local/src/freesbee/port' &gt;&gt; /etc/make.conf
+cd /usr/ports/x11/freesbee &amp;&amp; make install clean
+
+<span class="c"># then, as your user</span>
+freesbee-session</code></pre>
+    <p><a class="more" href="https://github.com/freesbee-desktop/freesbee/blob/main/docs/install.md">Read the full guide →</a></p>
+  </section>
+
+  <section class="about wrap" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>Freesbee stands for “Free is B”, the B of BSD, which is where the bee
+    comes from. It is an independent project, started in 2026 by
+    Adjamilton Junior, and is free software under the BSD 2-Clause license.</p>
+    <p>Freesbee is not part of the FreeBSD Project and is not endorsed by
+    the FreeBSD Foundation. If you like FreeBSD,
+    <a href="https://freebsdfoundation.org/donate/">support the Foundation</a>.</p>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Adjamilton Junior · <a href="https://github.com/freesbee-desktop/freesbee/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/freesbee-desktop/freesbee/blob/main/LICENSE">License</a></p>
+  <p class="small">FreeBSD is a registered trademark of The FreeBSD Foundation.</p>
+</footer>
+
+</body>
+</html>
